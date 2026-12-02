@@ -83,17 +83,6 @@
       "max_age_hours": 24
   },
   {
-      "source_id": "sr_kulturnytt_atom",
-      "title": "SR Kulturnytt",
-      "type": "atom_xml",
-      "start_url": "https://api.sr.se/api/rss/program/478",
-      "base_url": "https://www.sverigesradio.se/",
-      "url_lookup_sitemap": "https://www.sverigesradio.se/sitemap-google-news.xml",
-      "url_lookup_fallback": "https://www.sverigesradio.se/kultur",
-      "max_age_hours": 24,
-      "max_items": 4
-  },
-  {
       "source_id": "svt_nyheter",
       "title": "SVT Nyheter",
       "section": "nyheter",
