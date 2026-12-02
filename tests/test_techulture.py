@@ -302,7 +302,7 @@ def test_fetch_items_resolves_urls_from_sitemap(monkeypatch) -> None:
     </urlset>"""
 
     def fake_fetch(url: str, encoding=None) -> str:
-        return sitemap_xml if url == "https://www.sverigesradio.se/newssitemap" else atom_xml
+        return sitemap_xml if url == "https://www.sverigesradio.se/sitemap-google-news.xml" else atom_xml
 
     monkeypatch.setattr(techulture, "fetch_text", fake_fetch)
     source = {
@@ -310,7 +310,7 @@ def test_fetch_items_resolves_urls_from_sitemap(monkeypatch) -> None:
         "title": "SR Kulturnytt",
         "type": "atom_xml",
         "start_url": "https://api.sr.se/api/rss/program/478",
-        "url_lookup_sitemap": "https://www.sverigesradio.se/newssitemap",
+        "url_lookup_sitemap": "https://www.sverigesradio.se/sitemap-google-news.xml",
         "url_lookup_fallback": "https://www.sverigesradio.se/kultur",
     }
 
@@ -339,7 +339,7 @@ def test_fetch_items_retries_sitemap_before_falling_back(monkeypatch) -> None:
     sitemap_calls = []
 
     def fake_fetch(url: str, encoding=None) -> str:
-        if url == "https://www.sverigesradio.se/newssitemap":
+        if url == "https://www.sverigesradio.se/sitemap-google-news.xml":
             sitemap_calls.append(url)
             if len(sitemap_calls) == 1:
                 raise techulture.requests.Timeout("slow")
@@ -352,7 +352,7 @@ def test_fetch_items_retries_sitemap_before_falling_back(monkeypatch) -> None:
         "title": "SR Kulturnytt",
         "type": "atom_xml",
         "start_url": "https://api.sr.se/api/rss/program/478",
-        "url_lookup_sitemap": "https://www.sverigesradio.se/newssitemap",
+        "url_lookup_sitemap": "https://www.sverigesradio.se/sitemap-google-news.xml",
         "url_lookup_fallback": "https://www.sverigesradio.se/kultur",
     }
 
@@ -372,7 +372,7 @@ def test_fetch_items_links_to_program_page_when_sitemap_fails(monkeypatch) -> No
     </feed>"""
 
     def fake_fetch(url: str, encoding=None) -> str:
-        if url == "https://www.sverigesradio.se/newssitemap":
+        if url == "https://www.sverigesradio.se/sitemap-google-news.xml":
             raise techulture.requests.HTTPError("403 Forbidden")
         return atom_xml
 
@@ -382,7 +382,7 @@ def test_fetch_items_links_to_program_page_when_sitemap_fails(monkeypatch) -> No
         "title": "SR Kulturnytt",
         "type": "atom_xml",
         "start_url": "https://api.sr.se/api/rss/program/478",
-        "url_lookup_sitemap": "https://www.sverigesradio.se/newssitemap",
+        "url_lookup_sitemap": "https://www.sverigesradio.se/sitemap-google-news.xml",
         "url_lookup_fallback": "https://www.sverigesradio.se/kultur",
     }
 
