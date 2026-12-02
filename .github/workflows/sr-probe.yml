@@ -1,0 +1,23 @@
+name: SR probe (temporary)
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Fetch SR pages with different User-Agents
+        run: |
+          BROWSER="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          for url in https://www.sverigesradio.se/sitemap-google-news.xml https://www.sverigesradio.se/kultur https://www.sverigesradio.se/robots.txt; do
+            for ua in "techulture/0.1" "python-requests/2.32.3" "$BROWSER"; do
+              code=$(curl -s -o /dev/null -w "%{http_code}" -A "$ua" "$url")
+              echo "$code  $url  [${ua:0:30}]"
+            done
+          done
+          curl -s -I -A "techulture/0.1" https://www.sverigesradio.se/sitemap-google-news.xml | head -20
