@@ -88,7 +88,7 @@
       "type": "atom_xml",
       "start_url": "https://api.sr.se/api/rss/program/478",
       "base_url": "https://www.sverigesradio.se/",
-      "url_lookup_sitemap": "https://www.sverigesradio.se/newssitemap",
+      "url_lookup_sitemap": "https://www.sverigesradio.se/sitemap-google-news.xml",
       "url_lookup_fallback": "https://www.sverigesradio.se/kultur",
       "max_age_hours": 24,
       "max_items": 4
