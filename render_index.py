@@ -14,8 +14,13 @@ LOCAL_TIMEZONE = ZoneInfo("Europe/Stockholm")
 DEFAULT_RENDER_LIMIT = 40
 DEFAULT_MAX_AGE_HOURS = 24
 DEFAULT_SECTION = "kultur"
-# Column order and headings; items with an unknown section fall back to the first column.
-SECTIONS = [("kultur", "Kultur"), ("nyheter", "Nyheter")]
+# Column layout: each column holds one or more (section_key, heading) pairs stacked vertically.
+# Items with an unknown section fall back to the first section.
+COLUMNS = [
+    ("kultur", [("kultur", "Kultur")]),
+    ("nyheter", [("nyheter", "Nyheter"), ("musik", "Musik"), ("bocker", "Böcker")]),
+]
+SECTIONS = [section for _, sections in COLUMNS for section in sections]
 
 
 def parse_args() -> argparse.Namespace:
@@ -135,7 +140,7 @@ def filter_recent_items(
 
 def render_items(items: list[dict[str, str]], max_age_hours: int) -> str:
     if not items:
-        return "<p class='empty'>Inga artiklar just nu.</p>"
+        return ""
 
     parts: list[str] = []
     for item in items:
@@ -161,21 +166,44 @@ def split_by_section(items: list[dict[str, str]]) -> dict[str, list[dict[str, st
     return columns
 
 
+def render_section(
+    key: str,
+    heading: str,
+    items: list[dict[str, str]],
+    inactive_sources: list[dict[str, str]],
+    max_age_hours: int,
+) -> str:
+    return (
+        f"<section class='section section-{key}'>"
+        f"<h2>{html.escape(heading)}</h2>"
+        f"{render_items(items, max_age_hours=max_age_hours)}"
+        f"{render_inactive_sources(inactive_sources)}"
+        f"</section>"
+    )
+
+
 def render_columns(
     items: list[dict[str, str]],
     inactive_sources: list[dict[str, str]],
     max_age_hours: int,
 ) -> str:
-    columns = split_by_section(items)
-    # Inactive sources sit at the bottom of their own column, so short columns fill up.
-    inactive_columns = split_by_section(inactive_sources)
+    by_section = split_by_section(items)
+    # Inactive sources sit at the bottom of their own section, so short columns fill up.
+    inactive_by_section = split_by_section(inactive_sources)
     parts = [
-        f"<section class='column column-{key}'>"
-        f"<h2>{html.escape(heading)}</h2>"
-        f"{render_items(columns[key], max_age_hours=max_age_hours)}"
-        f"{render_inactive_sources(inactive_columns[key])}"
-        f"</section>"
-        for key, heading in SECTIONS
+        f"<div class='column column-{column_key}'>"
+        + "\n".join(
+            render_section(
+                key,
+                heading,
+                by_section[key],
+                inactive_by_section[key],
+                max_age_hours=max_age_hours,
+            )
+            for key, heading in sections
+        )
+        + "</div>"
+        for column_key, sections in COLUMNS
     ]
     return "<div class='columns'>" + "\n".join(parts) + "</div>"
 
@@ -266,6 +294,9 @@ def render_page(
       text-transform: uppercase;
       color: var(--muted);
     }}
+    .section + .section {{
+      margin-top: 28px;
+    }}
     @media (max-width: 720px) {{
       .columns {{ grid-template-columns: 1fr; gap: 20px; }}
       /* News first on small screens. */
@@ -288,7 +319,7 @@ def render_page(
       padding: 10px 14px;
       margin: 0 0 8px;
     }}
-    .card + .card-inactive, .empty + .card-inactive {{ margin-top: 20px; }}
+    .card + .card-inactive {{ margin-top: 20px; }}
     .card-inactive h3 {{
       margin: 0 0 4px;
       font-size: 1rem;
@@ -302,7 +333,6 @@ def render_page(
     .card h3 {{ margin: 0 0 6px; font-size: 1rem; font-weight: normal; }}
     .card h3 a {{ font-weight: 600; }}
     .card p {{ margin: 0; line-height: 1.35; }}
-    .empty {{ color: var(--muted); }}
   </style>
 </head>
 <body>

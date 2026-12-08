@@ -158,6 +158,65 @@ def test_render_store_to_file_splits_items_into_section_columns(tmp_path) -> Non
     assert "Kulturartikel" not in news_column
 
 
+def test_render_store_to_file_stacks_musik_and_bocker_under_nyheter(tmp_path) -> None:
+    store_path = tmp_path / "store.json"
+    out_path = tmp_path / "index.html"
+    payload = {
+        "items": [
+            {
+                "title": "Nyhetsartikel",
+                "url": "https://example.com/news",
+                "source_title": "SVT Nyheter",
+                "published_at": "2026-03-01T11:00:00+00:00",
+                "section": "nyheter",
+            },
+            {
+                "title": "TRAPEC :: espejismo",
+                "url": "https://igloomag.com/reviews/trapec",
+                "source_title": "Igloo Magazine",
+                "published_at": "2026-03-01T10:30:00+00:00",
+                "section": "musik",
+            },
+            {
+                "title": "Dad Had A Bad Day",
+                "url": "https://www.full-stop.net/2026/03/01/reviews/dad-had-a-bad-day/",
+                "source_title": "Full Stop",
+                "published_at": "2026-03-01T10:15:00+00:00",
+                "section": "bocker",
+                "max_age_hours": 48,
+            },
+            {
+                "title": "Kulturartikel",
+                "url": "https://example.com/culture",
+                "source_title": "Kunstkritikk",
+                "published_at": "2026-03-01T10:00:00+00:00",
+            },
+        ]
+    }
+    store_path.write_text(json.dumps(payload), encoding="utf-8")
+
+    render_store_to_file(
+        store_path,
+        out_path,
+        limit=10,
+        max_age_hours=24,
+        now=datetime(2026, 3, 1, 12, 0, tzinfo=timezone.utc),
+    )
+
+    rendered = out_path.read_text(encoding="utf-8")
+    left_column, right_column = rendered.split("class='column column-nyheter'")
+    assert "Kulturartikel" in left_column
+    assert "TRAPEC :: espejismo" not in left_column
+    assert "Dad Had A Bad Day" not in left_column
+
+    news_section, rest = right_column.split("<h2>Musik</h2>")
+    music_section, books_section = rest.split("<h2>Böcker</h2>")
+    assert "Nyhetsartikel" in news_section
+    assert "TRAPEC :: espejismo" in music_section
+    assert "Dad Had A Bad Day" in books_section
+    assert "Dad Had A Bad Day" not in music_section
+
+
 def test_render_store_to_file_puts_inactive_sources_in_their_column(tmp_path) -> None:
     store_path = tmp_path / "store.json"
     out_path = tmp_path / "index.html"
