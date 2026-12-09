@@ -178,6 +178,50 @@ def test_fetch_atom_xml_parses_entries(monkeypatch) -> None:
     assert items[0].published_at == datetime(2026, 11, 13, 5, 0, tzinfo=timezone.utc)
 
 
+def test_fetch_openalex_works_parses_oa_articles_and_skips_placeholders(monkeypatch) -> None:
+    payload = {
+        "results": [
+            {
+                "title": "  Why the present glows  ",
+                "publication_date": "2026-12-07",
+                "open_access": {"oa_url": "https://philpapers.org/archive/BUIWTP.pdf"},
+                "primary_location": {"source": {"display_name": "Philosophical Studies"}},
+                "doi": "https://doi.org/10.1007/example",
+            },
+            {
+                "title": "Title Pending 10324",
+                "publication_date": "2026-12-07",
+                "open_access": {"oa_url": "https://doi.org/10.3998/ergo.10324"},
+                "primary_location": {"source": {"display_name": "Ergo"}},
+            },
+            {
+                "title": "Missing URL",
+                "publication_date": "2026-12-07",
+                "open_access": {},
+                "primary_location": {"source": {"display_name": "Mind"}},
+            },
+        ]
+    }
+    monkeypatch.setattr(techulture, "fetch_text", lambda url, encoding=None: json.dumps(payload))
+    source = {
+        "source_id": "openalex_philosophy",
+        "title": "Filosofi (OpenAlex)",
+        "section": "filosofi",
+        "type": "openalex_works",
+        "journal_issns": ["0031-8116", "0026-4423"],
+        "max_age_hours": 168,
+    }
+
+    items = techulture.fetch_items(source)
+
+    assert len(items) == 1
+    assert items[0].title == "Why the present glows"
+    assert items[0].source_title == "Philosophical Studies"
+    assert items[0].url == "https://philpapers.org/archive/BUIWTP.pdf"
+    assert items[0].published_at == datetime(2026, 12, 7, 0, 0, tzinfo=timezone.utc)
+    assert items[0].section == "filosofi"
+
+
 def test_fetch_items_keeps_only_newest_max_items(monkeypatch) -> None:
     entries = "".join(
         f"""
