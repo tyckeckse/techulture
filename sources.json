@@ -122,6 +122,31 @@
       "start_url": "https://www.full-stop.net/category/reviews/feed/",
       "base_url": "https://www.full-stop.net/",
       "max_age_hours": 48
+  },
+  {
+      "source_id": "openalex_philosophy",
+      "title": "Filosofi (OpenAlex)",
+      "section": "filosofi",
+      "type": "openalex_works",
+      "journal_issns": [
+        "0026-4423",
+        "0353-5150",
+        "0039-7857",
+        "0031-8116",
+        "1533-628X",
+        "2330-4014",
+        "0165-0106",
+        "0003-2638",
+        "0031-8094",
+        "0029-4624",
+        "0031-8205",
+        "0004-8402",
+        "0007-0882",
+        "0020-174X",
+        "0966-8373"
+      ],
+      "max_age_hours": 48,
+      "max_items": 5
   }
 ]
 }

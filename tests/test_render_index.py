@@ -186,6 +186,14 @@ def test_render_store_to_file_stacks_musik_and_bocker_under_nyheter(tmp_path) ->
                 "max_age_hours": 48,
             },
             {
+                "title": "Why the present glows",
+                "url": "https://philpapers.org/archive/BUIWTP.pdf",
+                "source_title": "Philosophical Studies",
+                "published_at": "2026-03-01T00:00:00+00:00",
+                "section": "filosofi",
+                "max_age_hours": 168,
+            },
+            {
                 "title": "Kulturartikel",
                 "url": "https://example.com/culture",
                 "source_title": "Kunstkritikk",
@@ -208,13 +216,16 @@ def test_render_store_to_file_stacks_musik_and_bocker_under_nyheter(tmp_path) ->
     assert "Kulturartikel" in left_column
     assert "TRAPEC :: espejismo" not in left_column
     assert "Dad Had A Bad Day" not in left_column
+    assert "Why the present glows" not in left_column
 
     news_section, rest = right_column.split("<h2>Musik</h2>")
-    music_section, books_section = rest.split("<h2>Böcker</h2>")
+    music_section, rest = rest.split("<h2>Böcker</h2>")
+    books_section, philosophy_section = rest.split("<h2>Filosofi</h2>")
     assert "Nyhetsartikel" in news_section
     assert "TRAPEC :: espejismo" in music_section
     assert "Dad Had A Bad Day" in books_section
-    assert "Dad Had A Bad Day" not in music_section
+    assert "Why the present glows" in philosophy_section
+    assert "Why the present glows" not in books_section
 
 
 def test_render_store_to_file_puts_inactive_sources_in_their_column(tmp_path) -> None:
