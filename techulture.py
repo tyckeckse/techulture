@@ -399,18 +399,32 @@ def filter_fresh(items: list[Item], now: datetime | None = None) -> list[Item]:
     ]
 
 
-def build_scoring_prompt(items: list[Item]) -> str:
+def build_scoring_prompt(items: list[Item], style: str = "news") -> str:
     headlines = "\n".join(f"{index}. {item.title}" for index, item in enumerate(items, start=1))
+    if style == "tech":
+        criteria = (
+            f"Score each Swedish tech or car headline from 0 to {SCORE_MAX}.\n"
+            "Estimate how much a curious adult interested in notable hardware, EVs, phones, chips, and energy tech would want to open the story. "
+            "You only have the headline; do not invent details.\n"
+            "0-5: giveaways, discounts, listicles, novelty gadgets, clickbait, or minor fluff.\n"
+            "6-12: ordinary product updates, accessories, or routine reviews.\n"
+            "13-20: significant new phones, EVs, chips, batteries, or major hardware and engineering developments.\n"
+            "Do not reward sensational wording alone.\n\n"
+        )
+    else:
+        criteria = (
+            f"Score each Swedish news headline from 0 to {SCORE_MAX}.\n"
+            "Estimate how much a curious, well-read adult would want to open the story. "
+            "You only have the headline; do not invent details.\n"
+            "0-5: routine updates, vague teasers, local or niche stories, sport, "
+            "match results and sports transfers.\n"
+            "6-12: concrete new facts with clear stakes for many people.\n"
+            "13-20: important or surprising developments in politics, society, "
+            "economy, science or the world that people will want to understand.\n"
+            "Do not reward sensational wording, crime details or celebrity names alone.\n\n"
+        )
     return (
-        f"Score each Swedish news headline from 0 to {SCORE_MAX}.\n"
-        "Estimate how much a curious, well-read adult would want to open the story. "
-        "You only have the headline; do not invent details.\n"
-        "0-5: routine updates, vague teasers, local or niche stories, sport, "
-        "match results and sports transfers.\n"
-        "6-12: concrete new facts with clear stakes for many people.\n"
-        "13-20: important or surprising developments in politics, society, "
-        "economy, science or the world that people will want to understand.\n"
-        "Do not reward sensational wording, crime details or celebrity names alone.\n\n"
+        f"{criteria}"
         f"HEADLINES:\n{headlines}\n\n"
         "Output one line per headline, index then score, for example:\n"
         "1. 7.5\n"
@@ -443,7 +457,7 @@ def select_with_llm(source: dict[str, Any], items: list[Item], max_items: int | 
     for start in range(0, len(candidates), SCORE_BATCH_SIZE):
         batch = candidates[start:start + SCORE_BATCH_SIZE]
         try:
-            response_text = llm.call_llm(build_scoring_prompt(batch))
+            response_text = llm.call_llm(build_scoring_prompt(batch, style=source.get("llm_prompt", "news")))
         except Exception as error:
             # Model down or slow: fall back to the newest items.
             print(f"{source['source_id']}: llm scoring skipped: {error}", file=sys.stderr)

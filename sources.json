@@ -92,7 +92,7 @@
       "exclude_url_parts": ["/sport/", "/lokalt/"],
       "llm_select": true,
       "max_age_hours": 24,
-      "max_items": 5
+      "max_items": 3
   },
   {
       "source_id": "sr_ekot_atom",
@@ -103,7 +103,7 @@
       "base_url": "https://www.sverigesradio.se/",
       "llm_select": true,
       "max_age_hours": 24,
-      "max_items": 4
+      "max_items": 2
   },
   {
       "source_id": "igloomag_reviews_rss",
@@ -146,6 +146,18 @@
         "0966-8373"
       ],
       "max_age_hours": 48,
+      "max_items": 5
+  },
+  {
+      "source_id": "m3_rss",
+      "title": "M3",
+      "section": "teknik",
+      "type": "rss_xml",
+      "start_url": "https://www.m3.se/feed",
+      "base_url": "https://www.m3.se/",
+      "llm_select": true,
+      "llm_prompt": "tech",
+      "max_age_hours": 24,
       "max_items": 5
   }
 ]
