@@ -158,7 +158,7 @@
       "llm_select": true,
       "llm_prompt": "tech",
       "max_age_hours": 24,
-      "max_items": 5
+      "max_items": 3
   }
 ]
 }
