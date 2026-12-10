@@ -171,6 +171,13 @@ def test_render_store_to_file_stacks_musik_and_bocker_under_nyheter(tmp_path) ->
                 "section": "nyheter",
             },
             {
+                "title": "Teslas hembatteri till Sverige",
+                "url": "https://www.m3.se/article/1",
+                "source_title": "M3",
+                "published_at": "2026-03-01T10:45:00+00:00",
+                "section": "teknik",
+            },
+            {
                 "title": "TRAPEC :: espejismo",
                 "url": "https://igloomag.com/reviews/trapec",
                 "source_title": "Igloo Magazine",
@@ -218,10 +225,12 @@ def test_render_store_to_file_stacks_musik_and_bocker_under_nyheter(tmp_path) ->
     assert "Dad Had A Bad Day" not in left_column
     assert "Why the present glows" not in left_column
 
-    news_section, rest = right_column.split("<h2>Musik</h2>")
+    news_section, rest = right_column.split("<h2>Teknik</h2>")
+    tech_section, rest = rest.split("<h2>Musik</h2>")
     music_section, rest = rest.split("<h2>Böcker</h2>")
     books_section, philosophy_section = rest.split("<h2>Filosofi</h2>")
     assert "Nyhetsartikel" in news_section
+    assert "Teslas hembatteri till Sverige" in tech_section
     assert "TRAPEC :: espejismo" in music_section
     assert "Dad Had A Bad Day" in books_section
     assert "Why the present glows" in philosophy_section

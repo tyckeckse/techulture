@@ -298,6 +298,13 @@ def test_select_with_llm_keeps_highest_scored_fresh_items(monkeypatch) -> None:
     assert [item.title for item in selected] == ["B", "C"]
 
 
+def test_build_scoring_prompt_supports_tech_style() -> None:
+    prompt = techulture.build_scoring_prompt([make_item("Nya elbilar")], style="tech")
+
+    assert "Swedish tech or car headline" in prompt
+    assert "1. Nya elbilar" in prompt
+
+
 def test_select_with_llm_falls_back_to_newest_when_model_fails(monkeypatch) -> None:
     items = [make_item("Äldre", hours_ago=5), make_item("Nyast", hours_ago=1), make_item("Mitten", hours_ago=3)]
 
