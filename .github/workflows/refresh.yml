@@ -67,6 +67,16 @@ jobs:
           path: index.html
           if-no-files-found: error
           retention-days: 3
+      - name: Cache Vercel CLI
+        id: vercel-cache
+        if: github.event_name != 'workflow_dispatch' || inputs.deploy
+        uses: actions/cache@v6
+        with:
+          path: ~/.vercel-cli
+          key: vercel-cli-66.6.0
+      - name: Install Vercel CLI
+        if: (github.event_name != 'workflow_dispatch' || inputs.deploy) && steps.vercel-cache.outputs.cache-hit != 'true'
+        run: npm install --prefix ~/.vercel-cli --no-audit --no-fund vercel@66.6.0
       - name: Deploy to Vercel
         if: github.event_name != 'workflow_dispatch' || inputs.deploy
         env:
@@ -84,4 +94,4 @@ jobs:
           mkdir "$RUNNER_TEMP/site"
           cp index.html "$RUNNER_TEMP/site/"
           cd "$RUNNER_TEMP/site"
-          npx --yes vercel@66.6.0 deploy --prod --yes --token "$VERCEL_TOKEN"
+          ~/.vercel-cli/node_modules/.bin/vercel deploy --prod --yes --token "$VERCEL_TOKEN"
