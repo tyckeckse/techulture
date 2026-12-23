@@ -158,7 +158,7 @@ def test_render_store_to_file_splits_items_into_section_columns(tmp_path) -> Non
     assert "Kulturartikel" not in news_column
 
 
-def test_render_store_to_file_stacks_musik_and_bocker_under_nyheter(tmp_path) -> None:
+def test_render_store_to_file_stacks_musik_and_filosofi_under_nyheter(tmp_path) -> None:
     store_path = tmp_path / "store.json"
     out_path = tmp_path / "index.html"
     payload = {
@@ -183,14 +183,6 @@ def test_render_store_to_file_stacks_musik_and_bocker_under_nyheter(tmp_path) ->
                 "source_title": "Igloo Magazine",
                 "published_at": "2026-03-01T10:30:00+00:00",
                 "section": "musik",
-            },
-            {
-                "title": "Dad Had A Bad Day",
-                "url": "https://www.full-stop.net/2026/03/01/reviews/dad-had-a-bad-day/",
-                "source_title": "Full Stop",
-                "published_at": "2026-03-01T10:15:00+00:00",
-                "section": "bocker",
-                "max_age_hours": 48,
             },
             {
                 "title": "Why the present glows",
@@ -222,19 +214,16 @@ def test_render_store_to_file_stacks_musik_and_bocker_under_nyheter(tmp_path) ->
     left_column, right_column = rendered.split("class='column column-nyheter'")
     assert "Kulturartikel" in left_column
     assert "TRAPEC :: espejismo" not in left_column
-    assert "Dad Had A Bad Day" not in left_column
     assert "Why the present glows" not in left_column
 
     news_section, rest = right_column.split("<h2>Teknik</h2>")
     tech_section, rest = rest.split("<h2>Musik</h2>")
-    music_section, rest = rest.split("<h2>Böcker</h2>")
-    books_section, philosophy_section = rest.split("<h2>Filosofi</h2>")
+    music_section, philosophy_section = rest.split("<h2>Filosofi</h2>")
     assert "Nyhetsartikel" in news_section
     assert "Teslas hembatteri till Sverige" in tech_section
     assert "TRAPEC :: espejismo" in music_section
-    assert "Dad Had A Bad Day" in books_section
     assert "Why the present glows" in philosophy_section
-    assert "Why the present glows" not in books_section
+    assert "Why the present glows" not in music_section
 
 
 def test_render_store_to_file_puts_inactive_sources_in_their_column(tmp_path) -> None:

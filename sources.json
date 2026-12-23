@@ -115,15 +115,6 @@
       "max_age_hours": 24
   },
   {
-      "source_id": "full_stop_reviews_rss",
-      "title": "Full Stop",
-      "section": "bocker",
-      "type": "rss_xml",
-      "start_url": "https://www.full-stop.net/category/reviews/feed/",
-      "base_url": "https://www.full-stop.net/",
-      "max_age_hours": 48
-  },
-  {
       "source_id": "openalex_philosophy",
       "title": "Filosofi (OpenAlex)",
       "section": "filosofi",
