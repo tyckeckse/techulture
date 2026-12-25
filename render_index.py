@@ -18,7 +18,7 @@ DEFAULT_SECTION = "kultur"
 # Items with an unknown section fall back to the first section.
 COLUMNS = [
     ("kultur", [("kultur", "Kultur")]),
-    ("nyheter", [("nyheter", "Nyheter"), ("teknik", "Teknik"), ("musik", "Musik"), ("filosofi", "Filosofi")]),
+    ("nyheter", [("nyheter", "Nyheter"), ("teknik", "Teknik"), ("musik", "Musik"), ("litteratur", "Litteratur"), ("filosofi", "Filosofi")]),
 ]
 SECTIONS = [section for _, sections in COLUMNS for section in sections]
 

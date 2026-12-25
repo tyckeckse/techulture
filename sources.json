@@ -115,6 +115,24 @@
       "max_age_hours": 24
   },
   {
+      "source_id": "nickopoet_rss",
+      "title": "Nickopoet",
+      "section": "litteratur",
+      "type": "rss_xml",
+      "start_url": "https://nickopoet.com/feed/",
+      "base_url": "https://nickopoet.com/",
+      "max_age_hours": 48
+  },
+  {
+      "source_id": "bernur_rss",
+      "title": "Bernur",
+      "section": "litteratur",
+      "type": "rss_xml",
+      "start_url": "https://howsoftthisprisonis.blogspot.com/feeds/posts/default?alt=rss",
+      "base_url": "https://howsoftthisprisonis.blogspot.com/",
+      "max_age_hours": 48
+  },
+  {
       "source_id": "openalex_philosophy",
       "title": "Filosofi (OpenAlex)",
       "section": "filosofi",

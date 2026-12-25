@@ -185,6 +185,14 @@ def test_render_store_to_file_stacks_musik_and_filosofi_under_nyheter(tmp_path) 
                 "section": "musik",
             },
             {
+                "title": "Poesins advent",
+                "url": "https://nickopoet.com/2026/03/01/poesins-advent/",
+                "source_title": "Nickopoet",
+                "published_at": "2026-03-01T10:15:00+00:00",
+                "section": "litteratur",
+                "max_age_hours": 48,
+            },
+            {
                 "title": "Why the present glows",
                 "url": "https://philpapers.org/archive/BUIWTP.pdf",
                 "source_title": "Philosophical Studies",
@@ -214,16 +222,19 @@ def test_render_store_to_file_stacks_musik_and_filosofi_under_nyheter(tmp_path) 
     left_column, right_column = rendered.split("class='column column-nyheter'")
     assert "Kulturartikel" in left_column
     assert "TRAPEC :: espejismo" not in left_column
+    assert "Poesins advent" not in left_column
     assert "Why the present glows" not in left_column
 
     news_section, rest = right_column.split("<h2>Teknik</h2>")
     tech_section, rest = rest.split("<h2>Musik</h2>")
-    music_section, philosophy_section = rest.split("<h2>Filosofi</h2>")
+    music_section, rest = rest.split("<h2>Litteratur</h2>")
+    literature_section, philosophy_section = rest.split("<h2>Filosofi</h2>")
     assert "Nyhetsartikel" in news_section
     assert "Teslas hembatteri till Sverige" in tech_section
     assert "TRAPEC :: espejismo" in music_section
+    assert "Poesins advent" in literature_section
     assert "Why the present glows" in philosophy_section
-    assert "Why the present glows" not in music_section
+    assert "Why the present glows" not in literature_section
 
 
 def test_render_store_to_file_puts_inactive_sources_in_their_column(tmp_path) -> None:
