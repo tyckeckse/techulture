@@ -152,13 +152,13 @@ def test_render_store_to_file_splits_items_into_section_columns(tmp_path) -> Non
 
     rendered = out_path.read_text(encoding="utf-8")
     culture_column, news_column = rendered.split("<h2>Nyheter</h2>")
-    assert "<h2>Kultur</h2>" in culture_column
+    assert "<h2>Kulturnyheter</h2>" in culture_column
     assert "Kulturartikel utan sektion" in culture_column
     assert "Nyhetsartikel" in news_column
     assert "Kulturartikel" not in news_column
 
 
-def test_render_store_to_file_stacks_musik_and_filosofi_under_nyheter(tmp_path) -> None:
+def test_render_store_to_file_stacks_sections_in_columns(tmp_path) -> None:
     store_path = tmp_path / "store.json"
     out_path = tmp_path / "index.html"
     payload = {
@@ -193,18 +193,17 @@ def test_render_store_to_file_stacks_musik_and_filosofi_under_nyheter(tmp_path) 
                 "max_age_hours": 48,
             },
             {
-                "title": "Why the present glows",
-                "url": "https://philpapers.org/archive/BUIWTP.pdf",
-                "source_title": "Philosophical Studies",
-                "published_at": "2026-03-01T00:00:00+00:00",
-                "section": "filosofi",
-                "max_age_hours": 168,
-            },
-            {
                 "title": "Kulturartikel",
                 "url": "https://example.com/culture",
-                "source_title": "Kunstkritikk",
+                "source_title": "SVT Kultur",
                 "published_at": "2026-03-01T10:00:00+00:00",
+            },
+            {
+                "title": "Konstartikel",
+                "url": "https://example.com/art",
+                "source_title": "Kunstkritikk",
+                "published_at": "2026-03-01T09:45:00+00:00",
+                "section": "konst",
             },
         ]
     }
@@ -220,21 +219,21 @@ def test_render_store_to_file_stacks_musik_and_filosofi_under_nyheter(tmp_path) 
 
     rendered = out_path.read_text(encoding="utf-8")
     left_column, right_column = rendered.split("class='column column-nyheter'")
-    assert "Kulturartikel" in left_column
+    culture_section, art_section = left_column.split("<h2>Konst</h2>")
+    assert "Kulturartikel" in culture_section
+    assert "Konstartikel" in art_section
+    assert "Konstartikel" not in culture_section
     assert "TRAPEC :: espejismo" not in left_column
     assert "Poesins advent" not in left_column
-    assert "Why the present glows" not in left_column
 
     news_section, rest = right_column.split("<h2>Teknik</h2>")
     tech_section, rest = rest.split("<h2>Musik</h2>")
-    music_section, rest = rest.split("<h2>Litteratur</h2>")
-    literature_section, philosophy_section = rest.split("<h2>Filosofi</h2>")
+    music_section, literature_section = rest.split("<h2>Litteratur</h2>")
     assert "Nyhetsartikel" in news_section
     assert "Teslas hembatteri till Sverige" in tech_section
     assert "TRAPEC :: espejismo" in music_section
     assert "Poesins advent" in literature_section
-    assert "Why the present glows" in philosophy_section
-    assert "Why the present glows" not in literature_section
+    assert "Poesins advent" not in music_section
 
 
 def test_render_store_to_file_puts_inactive_sources_in_their_column(tmp_path) -> None:

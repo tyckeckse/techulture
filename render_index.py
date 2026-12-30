@@ -17,8 +17,8 @@ DEFAULT_SECTION = "kultur"
 # Column layout: each column holds one or more (section_key, heading) pairs stacked vertically.
 # Items with an unknown section fall back to the first section.
 COLUMNS = [
-    ("kultur", [("kultur", "Kultur")]),
-    ("nyheter", [("nyheter", "Nyheter"), ("teknik", "Teknik"), ("musik", "Musik"), ("litteratur", "Litteratur"), ("filosofi", "Filosofi")]),
+    ("kultur", [("kultur", "Kulturnyheter"), ("konst", "Konst")]),
+    ("nyheter", [("nyheter", "Nyheter"), ("teknik", "Teknik"), ("musik", "Musik"), ("litteratur", "Litteratur")]),
 ]
 SECTIONS = [section for _, sections in COLUMNS for section in sections]
 

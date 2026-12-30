@@ -11,59 +11,34 @@
     {
       "source_id": "kunstkritikk_rss",
       "title": "Kunstkritikk",
+      "section": "konst",
       "type": "rss_xml",
       "start_url": "https://kunstkritikk.se/feed/",
       "base_url": "https://kunstkritikk.se/",
       "max_age_hours": 24
     },
     {
-      "source_id": "lu_press",
-      "title": "Lunds universitet",
-      "type": "html_selector_listing",
-      "start_url": "https://www.lu.se/nyheter-och-press/pressreleases",
-      "base_url": "https://www.lu.se/",
-      "item_selector": ".article__listing",
-      "title_selector": ".article__listing__info__title a",
-      "published_selector": ".article__listing__info__date",
-      "published_date_format": "%Y-%m-%d",
-      "max_age_hours": 24
-  },
-  {
-      "source_id": "su_mynewsdesk",
-      "title": "Stockholms universitet",
+      "source_id": "konsten_rss",
+      "title": "Konsten.net",
+      "section": "konst",
       "type": "rss_xml",
-      "start_url": "https://www.mynewsdesk.com/se/rss/current_news/59",
-      "base_url": "https://www.mynewsdesk.com/",
+      "start_url": "https://konsten.net/feed/",
+      "base_url": "https://konsten.net/",
+      "max_age_hours": 48
+    },
+    {
+      "source_id": "creative_independent_atom",
+      "title": "The Creative Independent",
+      "section": "konst",
+      "type": "atom_xml",
+      "start_url": "https://thecreativeindependent.com/feed.xml",
+      "base_url": "https://thecreativeindependent.com/",
       "max_age_hours": 24
-  },
-  {
-      "source_id": "uu_press",
-      "title": "Uppsala universitet",
-      "type": "html_selector_listing",
-      "start_url": "https://www.uu.se/press/pressmeddelanden",
-      "base_url": "https://www.uu.se/",
-      "item_selector": ".search-result-hit",
-      "title_selector": ".search-result-hit-title a",
-      "published_selector": "time",
-      "published_attr": "datetime",
-      "published_date_format": "%Y-%m-%dT%H:%M:%SZ",
-      "max_age_hours": 24
-  },
-  {
-      "source_id": "sh_startpage_news",
-      "title": "Södertörns högskola",
-      "type": "html_selector_listing",
-      "start_url": "https://www.sh.se/",
-      "base_url": "https://www.sh.se/",
-      "item_selector": ".sh-news-listing-item",
-      "title_selector": ".sh-news-listing-item__title a",
-      "published_selector": ".sh-news-listing-item__date",
-      "published_date_format": "%Y-%m-%d",
-      "max_age_hours": 24
-  },
+    },
   {
       "source_id": "konstfack_news",
       "title": "Konstfack",
+      "section": "konst",
       "type": "html_selector_listing",
       "start_url": "https://www.konstfack.se/sv/Aktuellt/Nyheter-och-pressmeddelanden/",
       "base_url": "https://www.konstfack.se/",
@@ -131,31 +106,6 @@
       "start_url": "https://howsoftthisprisonis.blogspot.com/feeds/posts/default?alt=rss",
       "base_url": "https://howsoftthisprisonis.blogspot.com/",
       "max_age_hours": 48
-  },
-  {
-      "source_id": "openalex_philosophy",
-      "title": "Filosofi (OpenAlex)",
-      "section": "filosofi",
-      "type": "openalex_works",
-      "journal_issns": [
-        "0026-4423",
-        "0353-5150",
-        "0039-7857",
-        "0031-8116",
-        "1533-628X",
-        "2330-4014",
-        "0165-0106",
-        "0003-2638",
-        "0031-8094",
-        "0029-4624",
-        "0031-8205",
-        "0004-8402",
-        "0007-0882",
-        "0020-174X",
-        "0966-8373"
-      ],
-      "max_age_hours": 48,
-      "max_items": 5
   },
   {
       "source_id": "m3_rss",

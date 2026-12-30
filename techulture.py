@@ -283,40 +283,6 @@ def fetch_atom_xml(source: dict[str, Any]) -> list[Item]:
     return items
 
 
-def fetch_openalex_works(source: dict[str, Any]) -> list[Item]:
-    issns = "|".join(source["journal_issns"])
-    today = datetime.now(timezone.utc).date().isoformat()
-    url = (
-        "https://api.openalex.org/works?"
-        f"filter=primary_location.source.issn:{issns},is_oa:true,type:article,to_publication_date:{today}"
-        "&sort=publication_date:desc&per-page=25"
-        "&select=title,publication_date,open_access,primary_location,doi"
-    )
-    data = json.loads(fetch_text(url))
-    items: list[Item] = []
-
-    for work in data.get("results", []):
-        title = " ".join((work.get("title") or "").split())
-        published = (work.get("publication_date") or "").strip()
-        oa_url = ((work.get("open_access") or {}).get("oa_url") or work.get("doi") or "").strip()
-        if not title or not published or not oa_url or title.startswith("Title Pending"):
-            continue
-
-        journal = (((work.get("primary_location") or {}).get("source") or {}).get("display_name") or "").strip()
-        items.append(
-            Item(
-                source_id=source["source_id"],
-                source_title=journal or source["title"],
-                title=title,
-                url=oa_url,
-                published_at=datetime.strptime(published, "%Y-%m-%d").replace(tzinfo=timezone.utc),
-                max_age_hours=source.get("max_age_hours", DEFAULT_MAX_AGE_HOURS),
-            )
-        )
-
-    return items
-
-
 def normalize_swedish_date(value: str) -> str:
     normalized = " ".join(value.replace("\xa0", " ").split())
 
@@ -372,8 +338,6 @@ def fetch_items(source: dict[str, Any]) -> list[Item]:
         items = fetch_atom_xml(source)
     elif source_type == "html_selector_listing":
         items = fetch_html_selector_listing(source)
-    elif source_type == "openalex_works":
-        items = fetch_openalex_works(source)
     else:
         raise ValueError(f"Unsupported source type: {source_type}")
 
